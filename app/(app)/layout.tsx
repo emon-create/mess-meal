@@ -23,6 +23,28 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <TopNav />
           </Suspense>
           <div className="controls">
+            <Link
+              href="/public"
+              target="_blank"
+              rel="noreferrer"
+              className="icon-btn"
+              title={t('পাবলিক ভিউ')}
+              aria-label={t('পাবলিক ভিউ')}
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+                <circle cx="12" cy="12" r="2.6" />
+              </svg>
+            </Link>
             <LangSwitch />
             <ThemeToggle />
           </div>

@@ -20,6 +20,9 @@ export async function middleware(req: NextRequest) {
   // লগইন API আর লগইন পেজ সবসময় খোলা থাকবে (নাহলে রিডাইরেক্ট লুপ হয়)
   if (pathname === '/api/login') return NextResponse.next();
 
+  // পাবলিক ভিউ — পিন ছাড়াই সবাই দেখতে পারবে (শুধু পড়ার জন্য)
+  if (pathname === '/public' || pathname.startsWith('/public/')) return NextResponse.next();
+
   const token = req.cookies.get(COOKIE_NAME)?.value;
   const expected = await sha256(pin);
   const authed = !!token && token === expected;

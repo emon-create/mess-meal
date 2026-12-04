@@ -123,6 +123,22 @@ export const DICT: Record<string, string> = {
   'টি বাজার': 'bazar entries',
   'টি জমা': 'deposits',
   'পিন বদলাতে Vercel → Settings → Environment Variables-এ APP_PIN বদলাও, তারপর Redeploy করো।': 'To change the PIN, edit APP_PIN in Vercel → Settings → Environment Variables, then redeploy.',
+  'পাবলিক ভিউ — শুধু দেখা যাবে':
+    'Public view — read only',
+  'পাবলিক ভিউ':
+    'Public view',
+  'এটি পাবলিক ভিউ। কেউ লগইন ছাড়াই হিসাব দেখতে পারবে, কিন্তু কিছু বদলাতে পারবে না।':
+    'This is a public view. Anyone can see the accounts without logging in, but nobody can change anything.',
+  'লগইন করে এডিট করুন':
+    'Log in to edit',
+  'লিংক কপি':
+    'Copy link',
+  'লিংক কপি হয়েছে':
+    'Link copied',
+  'বাজার তালিকা':
+    'Bazar list',
+  'কে দিয়েছে':
+    'Paid by',
 };
 
 export function tr(lang: Lang, text: string): string {
