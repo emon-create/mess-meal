@@ -167,6 +167,3 @@ middleware.ts             পিন ছাড়া ঢোকা আটকায
 ```
 
 ডাটাবেসের ৪টি টেবিল: `members`, `meals`, `expenses` (বাজার), `deposits` (জমা)।
-#   m e s s - m e a l  
- #   m e s s - m e a l  
- 

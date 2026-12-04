@@ -3,11 +3,13 @@
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { monthLabel } from '@/lib/shared';
+import { useUi } from '@/lib/ui';
 
 type Member = { id: number; name: string };
 
 export default function SettingsClient({ members, month }: { members: Member[]; month: string }) {
   const router = useRouter();
+  const { lang, t } = useUi();
   const [draft, setDraft] = useState<Record<number, string>>(
     Object.fromEntries(members.map((m) => [m.id, m.name]))
   );
@@ -18,9 +20,13 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
   const fileRef = useRef<HTMLInputElement>(null);
 
   function flash(text: string) {
-    setMessage(text);
+    setMessage(t(text));
     setError('');
     setTimeout(() => setMessage(''), 2500);
+  }
+
+  function fail(text: string) {
+    setError(t(text));
   }
 
   async function addMember(e: React.FormEvent) {
@@ -40,7 +46,7 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
       router.refresh();
     } else {
       const data = await res.json().catch(() => ({}));
-      setError(data.error || 'যোগ করা যায়নি');
+      fail(data.error || 'কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
     }
   }
 
@@ -55,25 +61,20 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
     if (res.ok) {
       flash('নাম বদলানো হয়েছে');
       router.refresh();
-    } else setError('নাম বদলানো যায়নি');
+    } else fail('কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
   }
 
   async function removeMember(m: Member) {
-    if (
-      !confirm(
-        `${m.name}-কে মুছে ফেলবে? তার সব মিল ও জমার তথ্যও মুছে যাবে। এটা ফেরানো যাবে না।`
-      )
-    )
-      return;
+    if (!confirm(`${t('মুছুন')}: ${m.name}?`)) return;
     const res = await fetch(`/api/members/${m.id}`, { method: 'DELETE' });
     if (res.ok) {
       flash('সদস্য মুছে ফেলা হয়েছে');
       router.refresh();
-    } else setError('মুছে ফেলা যায়নি');
+    } else fail('কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
   }
 
   async function restore(file: File) {
-    if (!confirm('ব্যাকআপ ফাইল থেকে সব ডাটা বদলে যাবে। নিশ্চিত?')) return;
+    if (!confirm(t('ব্যাকআপ থেকে রিস্টোর'))) return;
     try {
       const text = await file.text();
       const payload = JSON.parse(text);
@@ -87,16 +88,16 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
         router.refresh();
       } else {
         const data = await res.json().catch(() => ({}));
-        setError(data.error || 'রিস্টোর হয়নি');
+        fail(data.error || 'কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
       }
     } catch {
-      setError('ফাইলটি পড়া যায়নি — সঠিক JSON ব্যাকআপ ফাইল দাও');
+      fail('ফাইলটি পড়া যায়নি — সঠিক JSON ব্যাকআপ ফাইল দাও');
     }
   }
 
   async function reset(scope: 'month' | 'all') {
-    const label = scope === 'month' ? `${monthLabel(month)} মাসের` : 'সব';
-    if (!confirm(`${label} মিল, বাজার ও জমার তথ্য মুছে যাবে। নিশ্চিত?`)) return;
+    const label = scope === 'month' ? monthLabel(month, lang) : t('সব ডাটা মুছুন');
+    if (!confirm(`${label}?`)) return;
     const res = await fetch('/api/reset', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -105,7 +106,7 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
     if (res.ok) {
       flash('ডাটা ক্লিয়ার হয়েছে');
       router.refresh();
-    } else setError('ক্লিয়ার করা যায়নি');
+    } else fail('কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
   }
 
   async function logout() {
@@ -115,30 +116,19 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
 
   return (
     <div className="stack">
-      {message ? (
-        <div
-          className="card card-pad"
-          style={{ background: 'var(--pos-soft)', borderColor: '#cdebd6', color: 'var(--pos)' }}
-        >
-          {message}
-        </div>
-      ) : null}
+      {message ? <div className="toast fade-in">{message}</div> : null}
       {error ? <div className="error-box">{error}</div> : null}
 
-      <section className="card">
+      <section className="card lift rise">
         <div className="card-head">
           <h2>
-            সদস্য তালিকা <span className="hint">Members</span>
+            {t('সদস্য তালিকা')} <span className="hint">Members</span>
           </h2>
-          <span className="small muted">{members.length} জন</span>
+          <span className="small muted">{members.length}</span>
         </div>
         <div>
           {members.map((m) => (
-            <div
-              key={m.id}
-              className="member-row"
-              style={{ gridTemplateColumns: '28px 1fr auto auto' }}
-            >
+            <div key={m.id} className="member-row" style={{ gridTemplateColumns: '30px 1fr auto auto' }}>
               <span className="small muted">#{m.id}</span>
               <input
                 className="input"
@@ -149,46 +139,50 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
                 }}
               />
               <button type="button" className="btn btn-sm" onClick={() => rename(m.id)}>
-                সেভ
+                {t('সেভ')}
               </button>
-              <button type="button" className="btn btn-sm btn-danger" onClick={() => removeMember(m)}>
-                মুছুন
+              <button
+                type="button"
+                className="btn btn-sm btn-danger"
+                onClick={() => removeMember(m)}
+              >
+                {t('মুছুন')}
               </button>
             </div>
           ))}
-          {members.length === 0 ? <div className="empty">এখনো কোনো সদস্য নেই।</div> : null}
+          {members.length === 0 ? <div className="empty">{t('এখনো কোনো সদস্য নেই।')}</div> : null}
         </div>
-        <form className="card-pad" onSubmit={addMember} style={{ borderTop: '1px solid var(--line)' }}>
+        <form className="card-pad" onSubmit={addMember} style={{ borderTop: '1px solid var(--line-soft)' }}>
           <div style={{ display: 'flex', gap: 8 }}>
             <input
               className="input"
-              placeholder="নতুন সদস্যের নাম"
+              placeholder={t('নতুন সদস্যের নাম')}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
             />
             <button className="btn btn-primary" type="submit" disabled={busy || !newName.trim()}>
-              যোগ করো
+              {t('যোগ করো')}
             </button>
           </div>
         </form>
       </section>
 
-      <section className="card">
+      <section className="card lift rise" style={{ ['--d' as string]: 1 } as React.CSSProperties}>
         <div className="card-head">
           <h2>
-            ব্যাকআপ ও রিস্টোর <span className="hint">Backup</span>
+            {t('ব্যাকআপ ও রিস্টোর')} <span className="hint">Backup</span>
           </h2>
         </div>
         <div className="card-pad" style={{ display: 'grid', gap: 12 }}>
           <p className="small muted" style={{ margin: 0 }}>
-            সব ডাটা ডাটাবেসে সেভ থাকে। তবু মাঝে মাঝে ব্যাকআপ নামিয়ে রাখলে নিরাপদ।
+            {t('সব ডাটা ডাটাবেসে সেভ থাকে। তবু মাঝে মাঝে ব্যাকআপ নামিয়ে রাখলে নিরাপদ।')}
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <a className="btn" href="/api/backup" download>
-              ব্যাকআপ ডাউনলোড (JSON)
+              {t('ব্যাকআপ ডাউনলোড (JSON)')}
             </a>
             <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
-              ব্যাকআপ থেকে রিস্টোর
+              {t('ব্যাকআপ থেকে রিস্টোর')}
             </button>
             <input
               ref={fileRef}
@@ -205,37 +199,35 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
         </div>
       </section>
 
-      <section className="card">
+      <section className="card lift rise" style={{ ['--d' as string]: 2 } as React.CSSProperties}>
         <div className="card-head">
           <h2>
-            ডাটা ক্লিয়ার <span className="hint">Danger zone</span>
+            {t('ডাটা ক্লিয়ার')} <span className="hint">Danger zone</span>
           </h2>
         </div>
         <div className="card-pad" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-danger" onClick={() => reset('month')}>
-            {monthLabel(month)} মাসের ডাটা মুছুন
+            {monthLabel(month, lang)} · {t('ডাটা ক্লিয়ার')}
           </button>
           <button type="button" className="btn btn-danger" onClick={() => reset('all')}>
-            সব ডাটা মুছুন
+            {t('সব ডাটা মুছুন')}
           </button>
         </div>
       </section>
 
-      <section className="card">
+      <section className="card lift rise" style={{ ['--d' as string]: 3 } as React.CSSProperties}>
         <div className="card-head">
           <h2>
-            পিন ও লগআউট <span className="hint">Security</span>
+            {t('পিন ও লগআউট')} <span className="hint">Security</span>
           </h2>
         </div>
-        <div className="card-pad" style={{ display: 'grid', gap: 10 }}>
+        <div className="card-pad" style={{ display: 'grid', gap: 12 }}>
           <p className="small muted" style={{ margin: 0 }}>
-            সাইটে ঢোকার পিন Vercel-এর <code>APP_PIN</code> environment variable-এ থাকে। পিন বদলাতে
-            Vercel → Settings → Environment Variables-এ গিয়ে <code>APP_PIN</code> বদলাও, তারপর
-            Redeploy করো — তখন সবাইকে নতুন পিন দিয়ে আবার ঢুকতে হবে।
+            {t('পিন বদলাতে Vercel → Settings → Environment Variables-এ APP_PIN বদলাও, তারপর Redeploy করো।')}
           </p>
           <div>
             <button type="button" className="btn" onClick={logout}>
-              লগআউট
+              {t('লগআউট')}
             </button>
           </div>
         </div>

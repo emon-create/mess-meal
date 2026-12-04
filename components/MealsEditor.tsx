@@ -9,8 +9,8 @@ import {
   todayISO,
   num,
   money,
-  monthLabel,
 } from '@/lib/shared';
+import { useUi } from '@/lib/ui';
 
 type Cell = { lunch: number; dinner: number };
 type Member = { id: number; name: string };
@@ -18,6 +18,36 @@ type Member = { id: number; name: string };
 function clamp(n: number): number {
   if (!Number.isFinite(n)) return 0;
   return Math.max(0, Math.min(20, Math.round(n * 2) / 2));
+}
+
+function Stepper({
+  value,
+  onChange,
+  label,
+}: {
+  value: number;
+  onChange: (next: number) => void;
+  label: string;
+}) {
+  return (
+    <div className="stepper">
+      <button type="button" onClick={() => onChange(value - 1)} aria-label={`${label} -1`}>
+        −
+      </button>
+      <input
+        type="number"
+        step="0.5"
+        min="0"
+        max="20"
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-label={label}
+      />
+      <button type="button" onClick={() => onChange(value + 1)} aria-label={`${label} +1`}>
+        +
+      </button>
+    </div>
+  );
 }
 
 export default function MealsEditor({
@@ -31,18 +61,19 @@ export default function MealsEditor({
   initial: Record<string, Cell>;
   totalBazar: number;
 }) {
+  const { lang, t } = useUi();
   const [cells, setCells] = useState<Record<string, Cell>>(initial);
   const [view, setView] = useState<'month' | 'day'>('month');
   const [day, setDay] = useState(() => {
-    const t = todayISO();
-    return t.startsWith(month) ? t : `${month}-01`;
+    const today = todayISO();
+    return today.startsWith(month) ? today : `${month}-01`;
   });
   const [pending, setPending] = useState(0);
   const [error, setError] = useState('');
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 680px)').matches) {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches) {
       setView('day');
     }
   }, []);
@@ -61,27 +92,27 @@ export default function MealsEditor({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.error || 'সেভ হয়নি');
+        setError(data.error || 'সেভ হচ্ছে…');
       } else {
         setError('');
       }
     } catch {
-      setError('ইন্টারনেট সমস্যা — সেভ হয়নি, আবার চেষ্টা করুন');
+      setError('কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
     } finally {
       setPending((p) => p - 1);
     }
   }
 
   function setCell(date: string, id: number, patch: Partial<Cell>) {
-    const k = `${date}:${id}`;
+    const key = `${date}:${id}`;
     const current = get(date, id);
     const next: Cell = {
       lunch: clamp(patch.lunch ?? current.lunch),
       dinner: clamp(patch.dinner ?? current.dinner),
     };
-    setCells((prev) => ({ ...prev, [k]: next }));
-    if (timers.current[k]) clearTimeout(timers.current[k]);
-    timers.current[k] = setTimeout(() => save(date, id, next), 450);
+    setCells((prev) => ({ ...prev, [key]: next }));
+    if (timers.current[key]) clearTimeout(timers.current[key]);
+    timers.current[key] = setTimeout(() => save(date, id, next), 450);
   }
 
   function fillDay(date: string, field: keyof Cell, value: number) {
@@ -95,9 +126,9 @@ export default function MealsEditor({
       for (const m of members) {
         const c = cells[`${d}:${m.id}`];
         if (!c) continue;
-        const t = (c.lunch || 0) + (c.dinner || 0);
-        map[m.id] = (map[m.id] || 0) + t;
-        grand += t;
+        const total = (c.lunch || 0) + (c.dinner || 0);
+        map[m.id] = (map[m.id] || 0) + total;
+        grand += total;
       }
     }
     return { map, grand };
@@ -106,38 +137,41 @@ export default function MealsEditor({
   const rate = totals.grand > 0 ? totalBazar / totals.grand : 0;
 
   return (
-    <section className="card">
+    <section className="card lift rise">
       <div className="card-head" style={{ flexWrap: 'wrap', gap: 10 }}>
         <div className="seg">
           <button className={view === 'day' ? 'on' : ''} onClick={() => setView('day')} type="button">
-            দিন হিসাবে
+            {t('দিন হিসাবে')}
           </button>
-          <button className={view === 'month' ? 'on' : ''} onClick={() => setView('month')} type="button">
-            মাসের টেবিল
+          <button
+            className={view === 'month' ? 'on' : ''}
+            onClick={() => setView('month')}
+            type="button"
+          >
+            {t('মাসের টেবিল')}
           </button>
         </div>
         <span className="small muted">
-          {pending > 0 ? 'সেভ হচ্ছে…' : error ? <span style={{ color: 'var(--neg)' }}>{error}</span> : 'সব সেভ আছে'}
+          {pending > 0 ? (
+            t('সেভ হচ্ছে…')
+          ) : error ? (
+            <span style={{ color: 'var(--neg)' }}>{t(error)}</span>
+          ) : (
+            t('সব সেভ আছে')
+          )}
         </span>
       </div>
 
       {members.length === 0 ? (
-        <div className="empty">আগে সেটিংস থেকে সদস্য যোগ করুন।</div>
+        <div className="empty">{t('আগে সেটিংস থেকে সদস্য যোগ করুন।')}</div>
       ) : view === 'day' ? (
         <>
-          <div
-            style={{
-              display: 'flex',
-              gap: 6,
-              overflowX: 'auto',
-              padding: '10px 12px',
-              borderBottom: '1px solid var(--line)',
-            }}
-          >
+          <div className="day-strip">
             {dates.map((d) => {
               const active = d === day;
-              const c = members.reduce(
-                (s, m) => s + (cells[`${d}:${m.id}`]?.lunch || 0) + (cells[`${d}:${m.id}`]?.dinner || 0),
+              const count = members.reduce(
+                (sum, m) =>
+                  sum + (cells[`${d}:${m.id}`]?.lunch || 0) + (cells[`${d}:${m.id}`]?.dinner || 0),
                 0
               );
               return (
@@ -145,21 +179,11 @@ export default function MealsEditor({
                   key={d}
                   type="button"
                   onClick={() => setDay(d)}
-                  style={{
-                    flex: '0 0 auto',
-                    width: 50,
-                    border: `1px solid ${active ? 'var(--brand)' : 'var(--line)'}`,
-                    background: active ? 'var(--brand)' : c > 0 ? 'var(--brand-soft)' : '#fff',
-                    color: active ? '#fff' : 'var(--ink)',
-                    borderRadius: 12,
-                    padding: '6px 0',
-                    cursor: 'pointer',
-                    lineHeight: 1.15,
-                  }}
+                  className={`day-chip ${active ? 'active' : ''}`}
                 >
-                  <span style={{ display: 'block', fontSize: 10, opacity: 0.8 }}>{weekdayOf(d)}</span>
-                  <span style={{ display: 'block', fontSize: 15, fontWeight: 700 }}>{dayNumber(d)}</span>
-                  <span style={{ display: 'block', fontSize: 10, opacity: 0.75 }}>{c ? num(c) : '—'}</span>
+                  <span className="wd">{weekdayOf(d, lang)}</span>
+                  <span className="dd">{dayNumber(d)}</span>
+                  <span className="ct">{count ? num(count) : '—'}</span>
                 </button>
               );
             })}
@@ -172,22 +196,22 @@ export default function MealsEditor({
               alignItems: 'center',
               gap: 10,
               flexWrap: 'wrap',
-              padding: '12px 16px 4px',
+              padding: '14px 18px 4px',
             }}
           >
-            <div style={{ fontWeight: 600 }}>{formatDate(day)}</div>
+            <div style={{ fontWeight: 700 }}>{formatDate(day, lang)}</div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <button type="button" className="btn btn-sm" onClick={() => fillDay(day, 'lunch', 1)}>
-                সবাই দুপুর ১
+                {t('সবাই দুপুর ১')}
               </button>
               <button type="button" className="btn btn-sm" onClick={() => fillDay(day, 'dinner', 1)}>
-                সবাই রাত ১
+                {t('সবাই রাত ১')}
               </button>
               <button type="button" className="btn btn-sm" onClick={() => fillDay(day, 'lunch', 0)}>
-                দুপুর ০
+                {t('দুপুর ০')}
               </button>
               <button type="button" className="btn btn-sm" onClick={() => fillDay(day, 'dinner', 0)}>
-                রাত ০
+                {t('রাত ০')}
               </button>
             </div>
           </div>
@@ -197,63 +221,41 @@ export default function MealsEditor({
               display: 'grid',
               gridTemplateColumns: '1fr auto auto',
               gap: 8,
-              padding: '4px 16px 8px',
+              padding: '4px 18px 8px',
               fontSize: 11,
               color: 'var(--muted)',
               fontWeight: 600,
+              letterSpacing: '0.03em',
             }}
           >
-            <span>সদস্য</span>
-            <span style={{ textAlign: 'center', width: 108 }}>দুপুর</span>
-            <span style={{ textAlign: 'center', width: 108 }}>রাত</span>
+            <span>{t('সদস্য')}</span>
+            <span style={{ textAlign: 'center', width: 106 }}>{t('দুপুর')}</span>
+            <span style={{ textAlign: 'center', width: 106 }}>{t('রাত')}</span>
           </div>
 
           {members.map((m) => {
-            const c = get(day, m.id);
+            const cell = get(day, m.id);
             return (
               <div className="member-row" key={m.id}>
                 <span className="member-name">{m.name}</span>
-                <div className={`stepper ${c.lunch ? 'saved' : ''}`}>
-                  <button type="button" onClick={() => setCell(day, m.id, { lunch: c.lunch - 1 })}>
-                    −
-                  </button>
-                  <input
-                    type="number"
-                    step="0.5"
-                    min="0"
-                    max="20"
-                    value={c.lunch}
-                    onChange={(e) => setCell(day, m.id, { lunch: Number(e.target.value) })}
-                    aria-label={`${m.name} দুপুর`}
-                  />
-                  <button type="button" onClick={() => setCell(day, m.id, { lunch: c.lunch + 1 })}>
-                    +
-                  </button>
-                </div>
-                <div className={`stepper ${c.dinner ? 'saved' : ''}`}>
-                  <button type="button" onClick={() => setCell(day, m.id, { dinner: c.dinner - 1 })}>
-                    −
-                  </button>
-                  <input
-                    type="number"
-                    step="0.5"
-                    min="0"
-                    max="20"
-                    value={c.dinner}
-                    onChange={(e) => setCell(day, m.id, { dinner: Number(e.target.value) })}
-                    aria-label={`${m.name} রাত`}
-                  />
-                  <button type="button" onClick={() => setCell(day, m.id, { dinner: c.dinner + 1 })}>
-                    +
-                  </button>
-                </div>
+                <Stepper
+                  value={cell.lunch}
+                  onChange={(v) => setCell(day, m.id, { lunch: v })}
+                  label={`${m.name} ${t('দুপুর')}`}
+                />
+                <Stepper
+                  value={cell.dinner}
+                  onChange={(v) => setCell(day, m.id, { dinner: v })}
+                  label={`${m.name} ${t('রাত')}`}
+                />
               </div>
             );
           })}
 
-          <div className="card-pad small muted" style={{ borderTop: '1px solid var(--line)' }}>
-            এই মাসে এখন পর্যন্ত মোট মিল <strong>{num(totals.grand)}</strong> · মিল রেট{' '}
-            <strong>{money(rate)}</strong>
+          <div className="card-pad small muted" style={{ borderTop: '1px solid var(--line-soft)' }}>
+            {t('এই মাসে এখন পর্যন্ত মোট মিল')}{' '}
+            <strong style={{ color: 'var(--ink)' }}>{num(totals.grand)}</strong> · {t('মিল রেট')}{' '}
+            <strong style={{ color: 'var(--brand)' }}>{money(rate)}</strong>
           </div>
         </>
       ) : (
@@ -261,23 +263,29 @@ export default function MealsEditor({
           <table>
             <thead>
               <tr>
-                <th style={{ position: 'sticky', left: 0, zIndex: 2, background: '#fafbfc' }}>তারিখ</th>
+                <th
+                  style={{ position: 'sticky', left: 0, zIndex: 2, background: 'var(--surface-2)' }}
+                >
+                  {t('তারিখ')}
+                </th>
                 {members.map((m) => (
                   <th key={m.id} colSpan={2} style={{ textAlign: 'center' }}>
                     {m.name}
                   </th>
                 ))}
-                <th className="num">মোট</th>
+                <th className="num">{t('মোট')}</th>
               </tr>
               <tr>
-                <th style={{ position: 'sticky', left: 0, zIndex: 2, background: '#fafbfc' }} />
+                <th
+                  style={{ position: 'sticky', left: 0, zIndex: 2, background: 'var(--surface-2)' }}
+                />
                 {members.map((m) => (
                   <Fragment key={m.id}>
                     <th className="num" style={{ fontWeight: 500 }}>
-                      দুপুর
+                      {t('দুপুর')}
                     </th>
                     <th className="num" style={{ fontWeight: 500 }}>
-                      রাত
+                      {t('রাত')}
                     </th>
                   </Fragment>
                 ))}
@@ -287,7 +295,7 @@ export default function MealsEditor({
             <tbody>
               {dates.map((d) => {
                 const rowTotal = members.reduce(
-                  (s, m) => s + get(d, m.id).lunch + get(d, m.id).dinner,
+                  (sum, m) => sum + get(d, m.id).lunch + get(d, m.id).dinner,
                   0
                 );
                 return (
@@ -296,7 +304,7 @@ export default function MealsEditor({
                       style={{
                         position: 'sticky',
                         left: 0,
-                        background: d === day ? 'var(--brand-soft)' : '#fff',
+                        background: d === day ? 'var(--brand-soft)' : 'var(--surface)',
                         fontWeight: 600,
                       }}
                     >
@@ -315,35 +323,35 @@ export default function MealsEditor({
                           color: 'inherit',
                         }}
                       >
-                        {dayNumber(d)} {weekdayOf(d)}
+                        {dayNumber(d)} {weekdayOf(d, lang)}
                       </button>
                     </td>
                     {members.map((m) => {
-                      const c = get(d, m.id);
+                      const cell = get(d, m.id);
                       return (
                         <Fragment key={m.id}>
-                          <td key={`${d}-${m.id}-l`} className="num">
+                          <td className="num">
                             <input
-                              className={`cell-input ${c.lunch ? 'filled' : ''}`}
+                              className={`cell-input ${cell.lunch ? 'filled' : ''}`}
                               type="number"
                               step="0.5"
                               min="0"
                               max="20"
-                              value={c.lunch}
+                              value={cell.lunch}
                               onChange={(e) => setCell(d, m.id, { lunch: Number(e.target.value) })}
-                              aria-label={`${m.name} ${d} দুপুর`}
+                              aria-label={`${m.name} ${d} ${t('দুপুর')}`}
                             />
                           </td>
-                          <td key={`${d}-${m.id}-d`} className="num">
+                          <td className="num">
                             <input
-                              className={`cell-input ${c.dinner ? 'filled' : ''}`}
+                              className={`cell-input ${cell.dinner ? 'filled' : ''}`}
                               type="number"
                               step="0.5"
                               min="0"
                               max="20"
-                              value={c.dinner}
+                              value={cell.dinner}
                               onChange={(e) => setCell(d, m.id, { dinner: Number(e.target.value) })}
-                              aria-label={`${m.name} ${d} রাত`}
+                              aria-label={`${m.name} ${d} ${t('রাত')}`}
                             />
                           </td>
                         </Fragment>
@@ -356,7 +364,7 @@ export default function MealsEditor({
             </tbody>
             <tfoot>
               <tr>
-                <td>মোট</td>
+                <td>{t('মোট')}</td>
                 {members.map((m) => (
                   <td key={m.id} className="num" colSpan={2} style={{ textAlign: 'center' }}>
                     {num(totals.map[m.id] || 0)}
@@ -371,5 +379,3 @@ export default function MealsEditor({
     </section>
   );
 }
-
-

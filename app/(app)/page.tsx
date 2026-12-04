@@ -8,22 +8,21 @@ import {
   getAvailableMonths,
 } from '@/lib/queries';
 import { resolveMonth } from '@/lib/scope';
-import { money, num, monthLabel, BN_MONTHS } from '@/lib/shared';
+import { money, num, monthLabel } from '@/lib/shared';
+import { getLang } from '@/lib/server-lang';
+import { tr } from '@/lib/dict';
 import MonthBar from '@/components/MonthBar';
+import KpiCard from '@/components/KpiCard';
 
 export const dynamic = 'force-dynamic';
-
-function BalanceBadge({ value }: { value: number }) {
-  if (Math.abs(value) < 0.01) return <span className="badge badge-zero">হিসাব সমান</span>;
-  if (value > 0) return <span className="badge badge-pos">পাবে {money(value)}</span>;
-  return <span className="badge badge-neg">দিতে হবে {money(-value)}</span>;
-}
 
 export default async function DashboardPage({
   searchParams,
 }: {
   searchParams: { m?: string };
 }) {
+  const lang = getLang();
+  const t = (text: string) => tr(lang, text);
   const month = await resolveMonth(searchParams.m);
 
   let error = '';
@@ -45,21 +44,37 @@ export default async function DashboardPage({
     depositCount = deposits.length;
     months = available;
   } catch (err: any) {
-    error = err?.message || 'ডাটা লোড করা যায়নি';
+    error = err?.message || 'ডাটা লোড হচ্ছে না:';
   }
 
   const maxMeals = Math.max(1, ...stats.perMember.map((m) => m.meals));
   const fund = stats.totalDeposit - stats.totalBazar;
-  const [year] = month.split('-');
+  const monthName = monthLabel(month, lang);
+
+  function BalanceBadge({ value }: { value: number }) {
+    if (Math.abs(value) < 0.01)
+      return <span className="badge badge-zero">{t('হিসাব সমান')}</span>;
+    if (value > 0)
+      return (
+        <span className="badge badge-pos">
+          {t('পাবে')} {money(value)}
+        </span>
+      );
+    return (
+      <span className="badge badge-neg">
+        {t('দিতে হবে')} {money(-value)}
+      </span>
+    );
+  }
 
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>ড্যাশবোর্ড</h1>
+          <h1>{t('ড্যাশবোর্ড')}</h1>
           <p>
-            {monthLabel(month)} · {stats.memberCount} জন সদস্য · {expenseCount} টি বাজার এন্ট্রি ·{' '}
-            {depositCount} টি জমা
+            {monthName} · {stats.memberCount} {t('জন সদস্য')} · {expenseCount} {t('টি বাজার')} ·{' '}
+            {depositCount} {t('টি জমা')}
           </p>
         </div>
         <MonthBar month={month} months={months} />
@@ -67,51 +82,32 @@ export default async function DashboardPage({
 
       {error ? (
         <div className="error-box">
-          <strong>ডাটা লোড হচ্ছে না:</strong> {error}
-          <div style={{ marginTop: 6 }}>
-            Vercel-এ <code>DATABASE_URL</code> সেট করা আছে কি না দেখুন (README-র ৩ নম্বর ধাপ)।
-          </div>
+          <strong>{t('ডাটা লোড হচ্ছে না:')}</strong> {error}
         </div>
       ) : null}
 
       <div className="kpi-grid">
-        <div className="kpi">
-          <div className="kpi-label">মোট বাজার খরচ</div>
-          <div className="kpi-value">{money(stats.totalBazar)}</div>
-          <div className="kpi-sub">{BN_MONTHS[Number(month.slice(5, 7)) - 1]} মাসে</div>
-        </div>
-        <div className="kpi alt">
-          <div className="kpi-label">মোট মিল</div>
-          <div className="kpi-value">{num(stats.totalMeals)}</div>
-          <div className="kpi-sub">সবার মিল যোগফল</div>
-        </div>
-        <div className="kpi alt2">
-          <div className="kpi-label">মিল রেট</div>
-          <div className="kpi-value">{money(stats.mealRate)}</div>
-          <div className="kpi-sub">প্রতি মিলের খরচ</div>
-        </div>
-        <div className="kpi alt3">
-          <div className="kpi-label">মোট জমা</div>
-          <div className="kpi-value">{money(stats.totalDeposit)}</div>
-          <div className="kpi-sub">সদস্যদের জমা</div>
-        </div>
+        <KpiCard index={0} label={t('মোট বাজার খরচ')} value={money(stats.totalBazar)} sub={monthName} />
+        <KpiCard index={1} label={t('মোট মিল')} value={num(stats.totalMeals)} sub={t('সবার মিল যোগফল')} />
+        <KpiCard index={2} label={t('মিল রেট')} value={money(stats.mealRate)} sub={t('প্রতি মিলের খরচ')} />
+        <KpiCard index={3} label={t('মোট জমা')} value={money(stats.totalDeposit)} sub={t('সদস্যদের জমা')} />
       </div>
 
       <div className="grid-2">
-        <section className="card">
+        <section className="card lift rise" style={{ ['--d' as string]: 4 } as React.CSSProperties}>
           <div className="card-head">
             <h2>
-              সদস্যদের হিসাব <span className="hint">Member summary</span>
+              {t('সদস্যদের হিসাব')} <span className="hint">Member summary</span>
             </h2>
             <Link href={`/meals?m=${month}`} className="btn btn-sm">
-              মিল লিখুন
+              {t('মিল লিখুন')}
             </Link>
           </div>
           {stats.perMember.length === 0 ? (
             <div className="empty">
-              এখনো কোনো সদস্য নেই।{' '}
+              {t('এখনো কোনো সদস্য নেই।')}{' '}
               <Link href="/settings" style={{ color: 'var(--brand)', fontWeight: 600 }}>
-                সেটিংস থেকে সদস্য যোগ করুন
+                {t('সেটিংস থেকে সদস্য যোগ করুন')}
               </Link>
             </div>
           ) : (
@@ -119,12 +115,12 @@ export default async function DashboardPage({
               <table>
                 <thead>
                   <tr>
-                    <th>সদস্য</th>
-                    <th className="num">মিল</th>
-                    <th className="num">মিল খরচ</th>
-                    <th className="num">জমা</th>
-                    <th className="hide-sm num">বাজার</th>
-                    <th>ব্যালেন্স</th>
+                    <th>{t('সদস্য')}</th>
+                    <th className="num">{t('মিল')}</th>
+                    <th className="num">{t('মিল খরচ')}</th>
+                    <th className="num">{t('জমা')}</th>
+                    <th className="hide-sm num">{t('বাজার')}</th>
+                    <th>{t('ব্যালেন্স')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -143,7 +139,7 @@ export default async function DashboardPage({
                 </tbody>
                 <tfoot>
                   <tr>
-                    <td>সর্বমোট</td>
+                    <td>{t('সর্বমোট')}</td>
                     <td className="num">{num(stats.totalMeals)}</td>
                     <td className="num">{money(stats.totalMeals * stats.mealRate)}</td>
                     <td className="num">{money(stats.totalDeposit)}</td>
@@ -159,19 +155,19 @@ export default async function DashboardPage({
         </section>
 
         <div className="stack">
-          <section className="card">
+          <section className="card lift rise" style={{ ['--d' as string]: 5 } as React.CSSProperties}>
             <div className="card-head">
               <h2>
-                মেস তহবিল <span className="hint">Fund</span>
+                {t('মেস তহবিল')} <span className="hint">Fund</span>
               </h2>
             </div>
-            <div className="card-pad" style={{ display: 'grid', gap: 10 }}>
+            <div className="card-pad" style={{ display: 'grid', gap: 11 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span className="muted">মোট জমা</span>
+                <span className="muted">{t('মোট জমা')}</span>
                 <strong>{money(stats.totalDeposit)}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span className="muted">মোট বাজার খরচ</span>
+                <span className="muted">{t('মোট বাজার খরচ')}</span>
                 <strong>{money(stats.totalBazar)}</strong>
               </div>
               <div
@@ -179,40 +175,43 @@ export default async function DashboardPage({
                   display: 'flex',
                   justifyContent: 'space-between',
                   borderTop: '1px dashed var(--line)',
-                  paddingTop: 10,
+                  paddingTop: 11,
                 }}
               >
-                <span className="muted">{fund >= 0 ? 'হাতে আছে' : 'ঘাটতি'}</span>
-                <strong style={{ color: fund >= 0 ? 'var(--pos)' : 'var(--neg)' }}>
+                <span className="muted">{fund >= 0 ? t('হাতে আছে') : t('ঘাটতি')}</span>
+                <strong style={{ color: fund >= 0 ? 'var(--pos)' : 'var(--neg)', fontSize: 17 }}>
                   {money(Math.abs(fund))}
                 </strong>
               </div>
-              <div className="small muted" style={{ lineHeight: 1.5 }}>
-                মিল রেট = মোট বাজার খরচ ÷ মোট মিল = {money(stats.totalBazar)} ÷ {num(stats.totalMeals)} ={' '}
-                <strong>{money(stats.mealRate)}</strong>
-                <br />
-                প্রতিটি সদস্যের মিল খরচ = তার মিল × মিল রেট। জমা থেকে খরচ বাদ দিলে ব্যালেন্স পাওয়া যায়।
+              <div className="small muted" style={{ lineHeight: 1.6 }}>
+                {t('মিল রেট')} = {t('মোট বাজার খরচ')} ÷ {t('মোট মিল')} = {money(stats.totalBazar)} ÷{' '}
+                {num(stats.totalMeals)} = <strong style={{ color: 'var(--brand)' }}>{money(stats.mealRate)}</strong>
               </div>
             </div>
           </section>
 
-          <section className="card">
+          <section className="card lift rise" style={{ ['--d' as string]: 6 } as React.CSSProperties}>
             <div className="card-head">
               <h2>
-                কে কত মিল খেয়েছে <span className="hint">{year}</span>
+                {t('কে কত মিল খেয়েছে')} <span className="hint">{monthName}</span>
               </h2>
             </div>
-            <div className="card-pad" style={{ display: 'grid', gap: 12 }}>
+            <div className="card-pad" style={{ display: 'grid', gap: 13 }}>
               {stats.perMember.length === 0 ? (
                 <div className="empty" style={{ padding: 0 }}>
-                  কোনো তথ্য নেই
+                  {t('কোনো তথ্য নেই')}
                 </div>
               ) : (
                 stats.perMember.map((m) => (
-                  <div key={m.id} style={{ display: 'grid', gap: 4 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }} className="small">
+                  <div key={m.id} style={{ display: 'grid', gap: 5 }}>
+                    <div
+                      style={{ display: 'flex', justifyContent: 'space-between' }}
+                      className="small"
+                    >
                       <span style={{ fontWeight: 600 }}>{m.name}</span>
-                      <span className="muted">{num(m.meals)} মিল</span>
+                      <span className="muted">
+                        {num(m.meals)} {t('মিল')}
+                      </span>
                     </div>
                     <div className="bar-track">
                       <div

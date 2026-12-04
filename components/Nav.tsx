@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-
-type Item = { href: string; label: string; icon: React.ReactNode };
+import { useUi } from '@/lib/ui';
 
 const iconProps = {
   width: 18,
@@ -16,7 +15,7 @@ const iconProps = {
   strokeLinejoin: 'round' as const,
 };
 
-const ITEMS: Item[] = [
+const ITEMS = [
   {
     href: '/',
     label: 'ড্যাশবোর্ড',
@@ -72,7 +71,7 @@ const ITEMS: Item[] = [
   },
 ];
 
-function useHref() {
+function useHrefBuilder() {
   const search = useSearchParams();
   const month = search.get('m');
   return (href: string) => (month ? `${href}?m=${month}` : href);
@@ -80,7 +79,8 @@ function useHref() {
 
 export function TopNav() {
   const pathname = usePathname();
-  const withMonth = useHref();
+  const withMonth = useHrefBuilder();
+  const { t } = useUi();
 
   return (
     <nav className="nav">
@@ -90,7 +90,7 @@ export function TopNav() {
           href={withMonth(item.href)}
           className={pathname === item.href ? 'active' : ''}
         >
-          {item.label}
+          {t(item.label)}
         </Link>
       ))}
     </nav>
@@ -99,7 +99,8 @@ export function TopNav() {
 
 export function BottomNav() {
   const pathname = usePathname();
-  const withMonth = useHref();
+  const withMonth = useHrefBuilder();
+  const { t } = useUi();
 
   return (
     <nav className="bottom-nav">
@@ -108,10 +109,9 @@ export function BottomNav() {
           key={item.href}
           href={withMonth(item.href)}
           className={pathname === item.href ? 'active' : ''}
-          style={{ display: 'grid', justifyItems: 'center', gap: 2 }}
         >
           {item.icon}
-          <span style={{ fontSize: 11 }}>{item.label}</span>
+          <span>{t(item.label)}</span>
         </Link>
       ))}
     </nav>

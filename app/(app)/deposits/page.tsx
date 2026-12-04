@@ -1,12 +1,16 @@
 import { getAvailableMonths, getDeposits, getMembers } from '@/lib/queries';
 import { resolveMonth } from '@/lib/scope';
 import { monthLabel, money } from '@/lib/shared';
+import { getLang } from '@/lib/server-lang';
+import { tr } from '@/lib/dict';
 import MonthBar from '@/components/MonthBar';
 import DepositClient from '@/components/DepositClient';
 
 export const dynamic = 'force-dynamic';
 
 export default async function DepositsPage({ searchParams }: { searchParams: { m?: string } }) {
+  const lang = getLang();
+  const t = (text: string) => tr(lang, text);
   const month = await resolveMonth(searchParams.m);
 
   let error = '';
@@ -24,7 +28,7 @@ export default async function DepositsPage({ searchParams }: { searchParams: { m
     rows = deposits;
     months = available;
   } catch (err: any) {
-    error = err?.message || 'ডাটা লোড করা যায়নি';
+    error = err?.message || 'ডাটা লোড হচ্ছে না:';
   }
 
   const total = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
@@ -33,9 +37,9 @@ export default async function DepositsPage({ searchParams }: { searchParams: { m
     <>
       <div className="page-head">
         <div>
-          <h1>জমার হিসাব</h1>
+          <h1>{t('জমার হিসাব')}</h1>
           <p>
-            {monthLabel(month)} · মোট জমা {money(total)} · {rows.length} টি এন্ট্রি
+            {monthLabel(month, lang)} · {t('মোট জমা')} {money(total)} · {rows.length} {t('টি জমা')}
           </p>
         </div>
         <MonthBar month={month} months={months} />
@@ -43,7 +47,7 @@ export default async function DepositsPage({ searchParams }: { searchParams: { m
 
       {error ? (
         <div className="error-box">
-          <strong>ডাটা লোড হচ্ছে না:</strong> {error}
+          <strong>{t('ডাটা লোড হচ্ছে না:')}</strong> {error}
         </div>
       ) : null}
 

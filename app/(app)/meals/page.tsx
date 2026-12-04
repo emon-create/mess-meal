@@ -1,13 +1,16 @@
-import Link from 'next/link';
 import { getAvailableMonths, getMembers, getMeals, getStats } from '@/lib/queries';
 import { resolveMonth } from '@/lib/scope';
 import { monthLabel, money, num } from '@/lib/shared';
+import { getLang } from '@/lib/server-lang';
+import { tr } from '@/lib/dict';
 import MonthBar from '@/components/MonthBar';
 import MealsEditor from '@/components/MealsEditor';
 
 export const dynamic = 'force-dynamic';
 
 export default async function MealsPage({ searchParams }: { searchParams: { m?: string } }) {
+  const lang = getLang();
+  const t = (text: string) => tr(lang, text);
   const month = await resolveMonth(searchParams.m);
 
   let error = '';
@@ -32,16 +35,17 @@ export default async function MealsPage({ searchParams }: { searchParams: { m?: 
     totalMeals = stats.totalMeals;
     months = available;
   } catch (err: any) {
-    error = err?.message || 'ডাটা লোড করা যায়নি';
+    error = err?.message || 'ডাটা লোড হচ্ছে না:';
   }
 
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>দৈনিক মিল</h1>
+          <h1>{t('দৈনিক মিল')}</h1>
           <p>
-            {monthLabel(month)} · মোট মিল {num(totalMeals)} · বাজার খরচ {money(totalBazar)}
+            {monthLabel(month, lang)} · {t('মোট মিল')} {num(totalMeals)} · {t('মোট বাজার খরচ')}{' '}
+            {money(totalBazar)}
           </p>
         </div>
         <MonthBar month={month} months={months} />
@@ -49,18 +53,14 @@ export default async function MealsPage({ searchParams }: { searchParams: { m?: 
 
       {error ? (
         <div className="error-box">
-          <strong>ডাটা লোড হচ্ছে না:</strong> {error}
+          <strong>{t('ডাটা লোড হচ্ছে না:')}</strong> {error}
         </div>
       ) : null}
 
       <MealsEditor month={month} members={members} initial={initial} totalBazar={totalBazar} />
 
-      <p className="small muted" style={{ marginTop: 12 }}>
-        টিপস: দুপুর/রাত 칸ে ০, ১, ১.৫ বা ২ লিখতে পারবে (অর্ধেক মিল = ০.৫)। লেখার সাথে সাথেই নিজে থেকে সেভ হয়।
-        মাসের সব দিন একসাথে দেখতে “মাসের টেবিল” বেছে নাও।{' '}
-        <Link href="/bazar" style={{ color: 'var(--brand)', fontWeight: 600 }}>
-          বাজার খরচ যোগ করো
-        </Link>
+      <p className="small muted" style={{ marginTop: 14 }}>
+        {t('টিপস: দুপুর/রাত ঘরে ০, ১, ১.৫ বা ২ লিখতে পারবে।')}
       </p>
     </>
   );

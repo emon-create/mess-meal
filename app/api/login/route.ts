@@ -22,10 +22,12 @@ export async function POST(req: Request) {
 
   const token = createHash('sha256').update(pin).digest('hex');
   const res = NextResponse.json({ ok: true });
+  // লোকালে http:// দিয়ে চালালেও কুকি যেন কাজ করে (https হলেই কেবল Secure)
+  const proto = req.headers.get('x-forwarded-proto') || new URL(req.url).protocol.replace(':', '');
   res.cookies.set('mess_auth', token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: proto === 'https',
     path: '/',
     maxAge: 60 * 60 * 24 * 60,
   });
