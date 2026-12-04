@@ -216,20 +216,10 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
       </section>
 
       <section className="card lift rise" style={{ ['--d' as string]: 3 } as React.CSSProperties}>
-        <div className="card-head">
-          <h2>
-            {t('পিন ও লগআউট')} <span className="hint">Security</span>
-          </h2>
-        </div>
-        <div className="card-pad" style={{ display: 'grid', gap: 12 }}>
-          <p className="small muted" style={{ margin: 0 }}>
-            {t('পিন বদলাতে Vercel → Settings → Environment Variables-এ APP_PIN বদলাও, তারপর Redeploy করো।')}
-          </p>
-          <div>
-            <button type="button" className="btn" onClick={logout}>
-              {t('লগআউট')}
-            </button>
-          </div>
+        <div className="card-pad">
+          <button type="button" className="btn" onClick={logout}>
+            {t('লগআউট')}
+          </button>
         </div>
       </section>
     </div>
