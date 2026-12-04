@@ -19,6 +19,12 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // ডাটা ক্লিয়ার অংশটা লুকানো থাকে — কোড দিলে খোলে
+  const [lockOpen, setLockOpen] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
+  const [code, setCode] = useState('');
+  const [codeErr, setCodeErr] = useState('');
+
   function flash(text: string) {
     setMessage(t(text));
     setError('');
@@ -101,12 +107,41 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
     const res = await fetch('/api/reset', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scope, month }),
+      body: JSON.stringify({ scope, month, code }),
     });
     if (res.ok) {
       flash('ডাটা ক্লিয়ার হয়েছে');
       router.refresh();
-    } else fail('কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
+    } else {
+      const data = await res.json().catch(() => ({}));
+      fail(data.error || 'কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন');
+    }
+  }
+
+  async function unlock(e: React.FormEvent) {
+    e.preventDefault();
+    const value = code.trim();
+    if (!value) return;
+    setBusy(true);
+    const res = await fetch('/api/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scope: 'check', code: value }),
+    });
+    setBusy(false);
+    if (res.ok) {
+      setUnlocked(true);
+      setCodeErr('');
+    } else {
+      setCodeErr(t('ভুল কোড, আবার চেষ্টা করুন'));
+    }
+  }
+
+  function relock() {
+    setUnlocked(false);
+    setLockOpen(false);
+    setCode('');
+    setCodeErr('');
   }
 
   async function logout() {
@@ -199,21 +234,74 @@ export default function SettingsClient({ members, month }: { members: Member[]; 
         </div>
       </section>
 
-      <section className="card lift rise" style={{ ['--d' as string]: 2 } as React.CSSProperties}>
-        <div className="card-head">
-          <h2>
-            {t('ডাটা ক্লিয়ার')} <span className="hint">Danger zone</span>
-          </h2>
+      {/* ডাটা ক্লিয়ার — সাধারণভাবে লুকানো, কোড (২২১১) দিলে খোলে */}
+      {unlocked ? (
+        <section className="card lift rise" style={{ ['--d' as string]: 2 } as React.CSSProperties}>
+          <div className="card-head">
+            <h2>
+              {t('ডাটা ক্লিয়ার')} <span className="hint">Danger zone</span>
+            </h2>
+            <button type="button" className="btn btn-sm" onClick={relock}>
+              {t('লক করুন')}
+            </button>
+          </div>
+          <div className="card-pad" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-danger" onClick={() => reset('month')}>
+              {monthLabel(month, lang)} · {t('ডাটা ক্লিয়ার')}
+            </button>
+            <button type="button" className="btn btn-danger" onClick={() => reset('all')}>
+              {t('সব ডাটা মুছুন')}
+            </button>
+          </div>
+        </section>
+      ) : (
+        <div className="lock-zone">
+          {lockOpen ? (
+            <form className="lock-panel fade-in" onSubmit={unlock}>
+              <input
+                className="input lock-input"
+                type="password"
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder={t('কোড')}
+                value={code}
+                onChange={(e) => {
+                  setCode(e.target.value);
+                  setCodeErr('');
+                }}
+                aria-label={t('কোড')}
+                autoFocus
+              />
+              <button type="submit" className="btn btn-sm btn-primary" disabled={busy || !code.trim()}>
+                {t('খুলুন')}
+              </button>
+              {codeErr ? <span className="lock-err">{codeErr}</span> : null}
+            </form>
+          ) : (
+            <button
+              type="button"
+              className="lock-btn"
+              onClick={() => setLockOpen(true)}
+              aria-label={t('ডাটা ক্লিয়ার')}
+              title={t('ডাটা ক্লিয়ার')}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5" />
+                <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+              </svg>
+            </button>
+          )}
         </div>
-        <div className="card-pad" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-danger" onClick={() => reset('month')}>
-            {monthLabel(month, lang)} · {t('ডাটা ক্লিয়ার')}
-          </button>
-          <button type="button" className="btn btn-danger" onClick={() => reset('all')}>
-            {t('সব ডাটা মুছুন')}
-          </button>
-        </div>
-      </section>
+      )}
 
       <section className="card lift rise" style={{ ['--d' as string]: 3 } as React.CSSProperties}>
         <div className="card-pad">

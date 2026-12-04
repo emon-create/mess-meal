@@ -139,6 +139,16 @@ export const DICT: Record<string, string> = {
     'Bazar list',
   'কে দিয়েছে':
     'Paid by',
+  'কোড':
+    'Code',
+  'খুলুন':
+    'Unlock',
+  'লক করুন':
+    'Lock',
+  'ভুল কোড, আবার চেষ্টা করুন':
+    'Wrong code, try again',
+  'ভুল কোড':
+    'Wrong code',
 };
 
 export function tr(lang: Lang, text: string): string {
