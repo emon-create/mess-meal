@@ -1,0 +1,39 @@
+import { getMembers } from '@/lib/queries';
+import { resolveMonth } from '@/lib/scope';
+import { monthLabel } from '@/lib/shared';
+import SettingsClient from '@/components/SettingsClient';
+
+export const dynamic = 'force-dynamic';
+
+export default async function SettingsPage({ searchParams }: { searchParams: { m?: string } }) {
+  const month = await resolveMonth(searchParams.m);
+
+  let error = '';
+  let members: { id: number; name: string }[] = [];
+
+  try {
+    const list = await getMembers();
+    members = list.map((m) => ({ id: m.id, name: m.name }));
+  } catch (err: any) {
+    error = err?.message || 'ডাটা লোড করা যায়নি';
+  }
+
+  return (
+    <>
+      <div className="page-head">
+        <div>
+          <h1>সেটিংস</h1>
+          <p>সদস্য, ব্যাকআপ, পিন — সব এক জায়গায় ({monthLabel(month)})</p>
+        </div>
+      </div>
+
+      {error ? (
+        <div className="error-box">
+          <strong>ডাটা লোড হচ্ছে না:</strong> {error}
+        </div>
+      ) : null}
+
+      <SettingsClient members={members} month={month} />
+    </>
+  );
+}

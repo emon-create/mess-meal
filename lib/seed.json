@@ -1,0 +1,956 @@
+{
+ "members": [
+  "Emon",
+  "Nayon",
+  "Shoeb",
+  "Munna",
+  "Nurullah"
+ ],
+ "meals": [
+  {
+   "date": "2026-08-01",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-01",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-01",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-01",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-01",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-02",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-02",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-02",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-02",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-02",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-03",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-03",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-03",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-03",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-03",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-04",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-04",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-04",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-04",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-04",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-05",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-05",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-05",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-05",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-05",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-06",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-06",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-06",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-06",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-06",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-07",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-07",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-07",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-07",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-07",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-08",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-08",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-08",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-08",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-08",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-09",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-09",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-09",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-09",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-09",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-10",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-10",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-10",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-10",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-10",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-11",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-11",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-11",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-11",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-11",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-12",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-12",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-12",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-12",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-12",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-13",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-13",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-13",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-13",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-13",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-14",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-14",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-14",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-14",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-14",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-15",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-15",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-15",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-15",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-15",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-16",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-16",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-16",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-16",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-16",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-17",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-17",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-17",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-17",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-17",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-18",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-18",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-18",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-18",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-18",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-19",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-19",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-19",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-19",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-19",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-20",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-20",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-20",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-20",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-20",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-21",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-21",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-21",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-21",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-21",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-22",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-22",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-22",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-22",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-22",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-23",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-23",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-23",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-23",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-23",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-24",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-24",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-24",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-24",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-24",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-25",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-25",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-25",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-25",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-25",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-26",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-26",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-26",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-26",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-26",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-27",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-27",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-27",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-27",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-27",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-28",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-28",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-28",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-28",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-28",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-29",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-29",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-29",
+   "member": "Shoeb",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-29",
+   "member": "Munna",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-29",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-30",
+   "member": "Emon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-30",
+   "member": "Nayon",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-30",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-30",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-30",
+   "member": "Nurullah",
+   "lunch": 1.0,
+   "dinner": 1.0
+  },
+  {
+   "date": "2026-08-31",
+   "member": "Emon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-31",
+   "member": "Nayon",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-31",
+   "member": "Shoeb",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-31",
+   "member": "Munna",
+   "lunch": 0.0,
+   "dinner": 0.0
+  },
+  {
+   "date": "2026-08-31",
+   "member": "Nurullah",
+   "lunch": 0.0,
+   "dinner": 0.0
+  }
+ ],
+ "expenses": [
+  {
+   "date": "2026-08-01",
+   "description": "চাল, ডাল, সবজি",
+   "paidBy": null,
+   "amount": 1500.0
+  }
+ ],
+ "deposits": [
+  {
+   "date": "2026-08-01",
+   "member": "Emon",
+   "amount": 3000.0
+  }
+ ]
+}

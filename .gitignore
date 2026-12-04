@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env
+.env.local
+.pgdata
+.DS_Store
+*.log
+.vercel
+
+.vercel
+.env*
